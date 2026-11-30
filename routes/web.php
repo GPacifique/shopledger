@@ -36,6 +36,8 @@ use App\Http\Controllers\PrintSettingsController;
 use App\Http\Controllers\AdminSubscriptionController;
 use App\Http\Controllers\ShopSubscriptionController;
 use App\Http\Controllers\SubscriptionNotificationController;
+Route::get('/reports/purchases', [ReportController::class, 'purchases'])
+    ->name('reports.purchases');
  Route::resource('purchases', PurchaseController::class);
 
 Route::middleware(['auth', 'verified', 'shop.approved', 'subscription.active', 'shop.roles:shop_admin,seller,cashier'])
