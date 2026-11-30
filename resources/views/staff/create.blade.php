@@ -47,7 +47,10 @@
                         <label for="role" class="block text-sm font-medium text-gray-700">{{ __('Role') }} *</label>
                         <select name="role" id="role" required class="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-indigo-500 focus:ring-indigo-500">
                             <option value="">{{ __('Select Role') }}</option>
+                            <option value="business_owner"{{old('role')=='business_owner'?'selected':''}}>{{__('Business owner-oversees business modules')}}</option>
+                            <option value="shop_admin"{{old('role')=='shop_admin'?'selected':''}}>{{__('Shop admin-oversees shop modules')}}</option>
                             <option value="seller" {{ old('role') == 'seller' ? 'selected' : '' }}>{{ __('Seller - Can create sales') }}</option>
+                            <option value="cashier"{{old('role')=='cashier'?'selected':''}}>{{__('Cashier-Can view financial reports')}}</option>
                             <option value="accountant" {{ old('role') == 'accountant' ? 'selected' : '' }}>{{ __('Accountant - Can view reports') }}</option>
                           <option value="accountant" {{ old('role') == 'waiter' ? 'selected' : '' }}>{{ __('Waiter - Can make orders') }}</option>
                         </select>

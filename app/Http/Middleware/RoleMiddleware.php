@@ -111,7 +111,7 @@ class RoleMiddleware
             'business_owner' => ['business.dashboard', 'dashboard'],
             'shop_admin',
             'admin'        => ['shop.dashboard', 'dashboard'],
-            'seller',
+            'seller','cashier',
             'manager'      => ['seller.dashboard', 'dashboard'],
             'accountant'   => ['accountant.dashboard', 'dashboard'],
             'waiter'       => ['waiter.dashboard', 'shops.waiter.dashboard', 'dashboard'],

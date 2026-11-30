@@ -308,7 +308,10 @@ if ($user->role==='waiter'){
     if ($user->role === 'shop_admin') {
         return redirect()->route('shop.dashboard');
     }
-
+//cashier Dashboard
+if ($user->role === 'cashier') {
+        return redirect()->route('cashier.dashboard');
+    }
     // Seller dashboard
     if ($user->role === 'seller') {
         return redirect()->route('seller.dashboard');
