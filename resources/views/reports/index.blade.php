@@ -191,7 +191,7 @@
                 <i class="fas fa-chevron-right ui-arrow text-sm group-hover:translate-x-1" aria-hidden="true"></i>
             </a>
 
-            <a href="{{ route('reports.purchases') }}"
+            <a href="{{ route('reports.purchases.edit') }}"
                class="ui-card ui-card-lift tone-blue group flex items-center gap-4 rounded-2xl p-5 shadow-sm hover:-translate-y-1 hover:shadow-md ui-focus">
 
                 <div class="ui-icon flex h-12 w-12 shrink-0 items-center justify-center rounded-xl">
