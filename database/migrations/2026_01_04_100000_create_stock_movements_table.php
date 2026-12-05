@@ -12,9 +12,10 @@ return new class extends Migration {
             $table->foreignId('shop_id')->constrained('shops')->cascadeOnDelete();
             $table->foreignId('product_id')->constrained('products')->cascadeOnDelete();
             $table->enum('type', ['purchase', 'sale', 'adjustment', 'return', 'damage', 'transfer_in', 'transfer_out']);
-            $table->integer('quantity'); // positive for in, negative for out
-            $table->integer('stock_before');
-            $table->integer('stock_after');
+            $table->decimal('quantity', 10, 2); // positive for in, negative for out
+            $table->decimal('quantity_change', 10, 2)->nullable(); // cost per unit for purchases or adjustments
+            $table->decimal('stock_before', 10, 2)->nullable();
+            $table->decimal('stock_after', 10, 2);
             $table->string('reference_type')->nullable(); // 'App\Models\Sale', 'App\Models\Purchase', etc.
             $table->unsignedBigInteger('reference_id')->nullable();
             $table->text('notes')->nullable();
@@ -52,7 +53,7 @@ return new class extends Migration {
     {
         Schema::dropIfExists('stock_alerts');
         Schema::dropIfExists('stock_movements');
-        
+
         Schema::table('products', function (Blueprint $table) {
             $table->dropColumn(['low_stock_threshold', 'track_stock']);
         });

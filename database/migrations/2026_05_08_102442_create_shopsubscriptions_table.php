@@ -14,7 +14,7 @@ return new class extends Migration
         Schema::create('shopsubscriptions', function (Blueprint $table) {
             $table->id();
             $table->foreignId('shop_id')->constrained()->onDelete('cascade');
-            $table->foreignId('subscriptionplan_id')->constrained()->onDelete('cascade');
+            $table->foreignId('subscription_plan_id')->constrained()->onDelete('cascade');
             $table->date('start_date');
             $table->date('end_date');
             $table->string('payment_status');

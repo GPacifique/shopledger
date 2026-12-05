@@ -412,4 +412,34 @@ Route::middleware(['auth', 'verified', 'shop.approved', 'subscription.active'])-
     });
 });
 
+Route::middleware(['auth', 'verified', 'shop.approved', 'subscription.active', 'shop.roles:shop_admin,manager,seller'])
+    ->prefix('equipment')
+    ->name('equipment.')
+    ->controller(\App\Http\Controllers\EquipmentController::class)
+    ->group(function () {
+        Route::get('/', 'index')->name('index');
+        Route::get('/create', 'create')->name('create');
+        Route::post('/', 'store')->name('store');
+        Route::get('/reports', 'reports')->name('reports');
+        Route::get('/reports/export.csv', 'exportCsv')->name('export.csv');
+        Route::get('/reports/export.xlsx', 'exportExcel')->name('export.xlsx');
+        Route::get('/reports/export.pdf', 'exportPdf')->name('export.pdf');
+        Route::post('/inspections', 'storeInspection')->name('inspections.store');
+        Route::post('/events', 'storeEvent')->name('events.store');
+        Route::get('/events/{event}/evidence', 'downloadEventEvidence')->name('events.evidence');
+        Route::get('/events/{event}/items/{item}/evidence', 'downloadEventItemEvidence')->name('events.items.evidence');
+        Route::post('/events/{event}/issue', 'issueEventEquipment')->name('events.issue');
+        Route::post('/events/{event}/items/{item}/return', 'returnEventEquipment')->name('events.return');
+        Route::post('/incidents', 'storeIncident')->name('incidents.store');
+        Route::patch('/incidents/{incident}/review', 'approveIncident')->name('incidents.review');
+        Route::get('/incidents/{incident}/evidence', 'downloadIncidentEvidence')->name('incidents.evidence');
+        Route::post('/transfers', 'storeTransfer')->name('transfers.store');
+        Route::patch('/transfers/{transfer}/receive', 'receiveTransfer')->name('transfers.receive');
+        Route::post('/maintenance', 'storeMaintenance')->name('maintenance.store');
+        Route::patch('/maintenance/{record}/complete', 'completeMaintenance')->name('maintenance.complete');
+        Route::get('/assets/{equipment}/attachments/{kind}', 'downloadAttachment')->name('attachments');
+        Route::patch('/{equipment}/status', 'changeStatus')->name('status');
+        Route::get('/{equipment}', 'show')->name('show');
+    });
+
 require __DIR__.'/auth.php';

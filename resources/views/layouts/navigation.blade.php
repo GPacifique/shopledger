@@ -49,6 +49,7 @@
                 [__('Categories'), 'categories.index', 'categories.*'],
                 [__('Suppliers'),  'suppliers.index',  'suppliers.*'],
                 [__('Customers'),  'customers.index',  'customers.*'],
+                [__('Equipment & Assets'), 'equipment.index', 'equipment.*'],
             ],
         ],
         'transactions' => [
@@ -347,6 +348,19 @@
                     <span class="sb-label">{{ $label }}</span>
                 </a>
             @endforeach
+        @endif
+
+        @if($currentUser && in_array(strtolower((string) $currentUser->role), ['manager', 'seller'], true))
+            <a
+                href="{{ route('equipment.index') }}"
+                class="sidebar-link {{ request()->routeIs('equipment.*') ? 'sidebar-link-active' : '' }}"
+                @if(request()->routeIs('equipment.*')) aria-current="page" @endif
+                @mouseenter="hoverTip(@js(__('Equipment & Assets')), $el)"
+                @mouseleave="release()"
+            >
+                <svg class="sidebar-icon h-5 w-5 shrink-0" width="20" height="20" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true" focusable="false"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="{{ $icons['box'] }}"/></svg>
+                <span class="sb-label">{{ __('Equipment & Assets') }}</span>
+            </a>
         @endif
 
         {{-- Quick Sale --}}
