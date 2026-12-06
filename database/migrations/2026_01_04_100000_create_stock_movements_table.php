@@ -16,9 +16,11 @@ return new class extends Migration {
             $table->decimal('quantity_change', 10, 2)->nullable(); // cost per unit for purchases or adjustments
             $table->decimal('stock_before', 10, 2)->nullable();
             $table->decimal('stock_after', 10, 2);
+             $table->decimal('quantity_after',10,2);
             $table->string('reference_type')->nullable(); // 'App\Models\Sale', 'App\Models\Purchase', etc.
             $table->unsignedBigInteger('reference_id')->nullable();
             $table->text('notes')->nullable();
+        $table->text('note')->nullable();
             $table->foreignId('created_by')->constrained('users');
             $table->timestamps();
 

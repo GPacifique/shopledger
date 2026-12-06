@@ -339,6 +339,206 @@
                 animation: none;
             }
         }
+        /* MahWiPOS Quick Sale — clean Dribbble-inspired visual refresh
+   Append this block at the END of the existing <style> block in
+   resources/views/pos/index.blade.php. Existing JavaScript and IDs stay intact. */
+
+:root {
+  --mahwi-blue: #1d4ed8;
+  --mahwi-blue-dark: #1e40af;
+  --mahwi-yellow: #f5c542;
+  --pos-ink: #172033;
+  --pos-muted: #788397;
+  --pos-line: #e8edf4;
+  --pos-surface: #ffffff;
+  --pos-canvas: #f5f7fb;
+}
+
+/* Workspace */
+body { background: var(--pos-canvas); }
+#pos-grid { gap: 14px !important; padding: 2px !important; }
+#pos-cart { min-width: 0; }
+#pos-cart > div {
+  border: 1px solid var(--pos-line) !important;
+  border-radius: 18px !important;
+  background: var(--pos-surface) !important;
+  box-shadow: 0 12px 32px rgba(25, 42, 70, .07) !important;
+  overflow: hidden;
+}
+#pos-cart > div > div:first-child {
+  min-height: 62px;
+  padding: 17px 20px !important;
+  background: #fff;
+}
+#pos-cart h3 { color: var(--pos-ink) !important; font-size: 15px; letter-spacing: -.01em; }
+#cart-items { max-height: min(42vh, 430px) !important; }
+#cart-items > div { padding: 14px 18px !important; }
+#cart-items img { border-radius: 10px; }
+#cart-total { color: var(--mahwi-blue) !important; font-size: 25px !important; letter-spacing: -.04em; }
+#checkout-btn {
+  min-height: 50px;
+  border: 0 !important;
+  border-radius: 12px !important;
+  background: var(--mahwi-blue) !important;
+  box-shadow: 0 8px 18px rgba(29, 78, 216, .2) !important;
+  font-size: 14px !important;
+  letter-spacing: .01em;
+}
+#checkout-btn:hover { background: var(--mahwi-blue-dark) !important; transform: translateY(-1px); }
+#cart-clear { border-radius: 8px; padding: 7px 10px; background: #fff1f1; }
+
+/* Search and filter toolbar */
+#pos-search {
+  min-height: 48px;
+  border: 1px solid #e4e9f1 !important;
+  border-radius: 12px !important;
+  background: #f8faff !important;
+  box-shadow: none !important;
+  font-size: 13px !important;
+}
+#pos-search:focus { border-color: var(--mahwi-blue) !important; background: #fff !important; }
+#pos-categories { gap: 8px !important; padding: 5px 1px 3px; }
+#pos-categories button {
+  border-radius: 9px !important;
+  padding: 8px 13px !important;
+  font-size: 12px !important;
+  font-weight: 650 !important;
+  transition: .18s ease;
+}
+#pos-categories button[data-cat="all"] { letter-spacing: .01em; }
+
+/* Product cards: remove the 3D showcase effect and make them compact retail tiles */
+.pos-scene { perspective: none !important; }
+.pos-card {
+  --info-h: 31% !important;
+  --radius: 13px !important;
+  aspect-ratio: 1 / 1.08 !important;
+  border: 1px solid #e8edf4 !important;
+  border-radius: 13px !important;
+  background: #fff !important;
+  box-shadow: 0 2px 8px rgba(22, 34, 55, .045) !important;
+  transform: none !important;
+  transition: border-color .18s ease, box-shadow .18s ease, transform .18s ease !important;
+  overflow: hidden;
+}
+.pos-card:not(.is-out):hover {
+  --lift: 0px !important;
+  border-color: #b9caff !important;
+  box-shadow: 0 9px 22px rgba(29, 78, 216, .10) !important;
+  transform: translateY(-2px) !important;
+}
+.pos-card.is-tilting { transition: border-color .18s ease, box-shadow .18s ease, transform .18s ease !important; }
+.pos-card .pos-media {
+  bottom: var(--info-h) !important;
+  border-radius: 12px 12px 0 0 !important;
+  background: #f3f6fb !important;
+}
+.pos-card .pos-media img { object-fit: contain !important; padding: 12px; transition: transform .2s ease !important; }
+.pos-card:not(.is-out):hover .pos-media img { transform: scale(1.035) !important; }
+.pos-card .pos-shine { display: none !important; }
+.pos-card .pos-float { transform: none !important; }
+.pos-card .pos-chip {
+  top: 8px !important; left: 8px !important;
+  padding: 5px 8px !important;
+  border: 1px solid rgba(226, 232, 240, .8) !important;
+  border-radius: 7px !important;
+  background: rgba(255,255,255,.94) !important;
+  color: #536176 !important;
+  box-shadow: 0 2px 5px rgba(20,30,50,.05) !important;
+  font-size: 10px !important;
+  backdrop-filter: blur(8px);
+}
+.pos-card .pos-dot { width: 6px !important; height: 6px !important; box-shadow: none !important; }
+.pos-card .pos-price {
+  right: 9px !important;
+  bottom: calc(var(--info-h) - 12px) !important;
+  z-index: 4;
+  padding: 5px 8px !important;
+  border: 0 !important;
+  border-radius: 7px !important;
+  background: var(--mahwi-blue) !important;
+  box-shadow: 0 3px 8px rgba(29,78,216,.2) !important;
+  font-size: 11px !important;
+  letter-spacing: 0;
+  transform: none !important;
+}
+.pos-card .pos-info {
+  padding: 11px 10px 8px !important;
+  border-top: 1px solid #f0f2f6 !important;
+  border-radius: 0 0 12px 12px !important;
+  background: #fff !important;
+  color: var(--pos-ink) !important;
+  justify-content: flex-start !important;
+}
+.pos-card .pos-name { font-size: 12px !important; font-weight: 650 !important; line-height: 1.35 !important; }
+.pos-card .pos-sku { margin-top: 4px !important; color: #9aa4b4 !important; font-size: 10px !important; }
+.pos-card .pos-stepper {
+  top: 8px !important; right: 8px !important;
+  padding: 3px !important;
+  border: 1px solid #dbe5ff !important;
+  border-radius: 9px !important;
+  background: var(--mahwi-blue) !important;
+  box-shadow: 0 4px 10px rgba(29,78,216,.18) !important;
+}
+.pos-card .pos-step-btn { width: 23px !important; height: 23px !important; border-radius: 6px !important; }
+.pos-card .pos-step-count { min-width: 18px !important; font-size: 11px !important; }
+.pos-card:focus-visible { outline: 3px solid rgba(29,78,216,.28) !important; outline-offset: 2px; }
+
+/* Payment fields */
+#pay-method, #pay-received {
+  min-height: 43px;
+  border: 1px solid #e4e9f1 !important;
+  border-radius: 10px !important;
+  background: #fbfcfe !important;
+  font-size: 13px !important;
+}
+#pay-method:focus, #pay-received:focus { border-color: var(--mahwi-blue) !important; }
+#change-value { font-variant-numeric: tabular-nums; }
+
+/* Recent sales */
+#recent-sales-heading { color: var(--pos-ink); }
+section[aria-labelledby="recent-sales-heading"] {
+  border: 1px solid var(--pos-line) !important;
+  border-radius: 16px !important;
+  box-shadow: 0 5px 18px rgba(25,42,70,.04) !important;
+}
+
+/* Success notice and toast */
+#checkout-success { border-radius: 13px; }
+#pos-toast { border-radius: 10px; box-shadow: 0 10px 28px rgba(15,23,42,.18); }
+
+/* Dark mode retains the same hierarchy */
+.dark body { background: #0b1220; }
+.dark .pos-card, .dark .pos-card .pos-info { background: #172235 !important; color: #edf2fb !important; border-color: #26364d !important; }
+.dark .pos-card .pos-info { border-top-color: #26364d !important; }
+.dark .pos-card .pos-chip { background: rgba(20,31,49,.94) !important; color: #d5deed !important; border-color: #34445b !important; }
+.dark #pos-search, .dark #pay-method, .dark #pay-received { background: #101a2b !important; border-color: #2c3b52 !important; color: #edf2fb !important; }
+.dark #pos-cart > div { background: #172235 !important; border-color: #26364d !important; }
+.dark #pos-cart > div > div:first-child { background: #172235 !important; }
+
+/* Responsive checkout: cart remains reachable and usable on small screens */
+@media (min-width: 1024px) {
+  #pos-cart > div { position: sticky; top: 18px; }
+}
+@media (max-width: 1023px) {
+  #pos-cart { scroll-margin-top: 16px; }
+  #pos-cart > div { position: relative; }
+  #cart-items { max-height: 36vh !important; }
+}
+@media (max-width: 640px) {
+  #pos-grid { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; gap: 10px !important; }
+  .pos-card { aspect-ratio: 1 / 1.12 !important; }
+  .pos-card .pos-chip { max-width: calc(100% - 16px); }
+  .pos-card .pos-info { padding: 10px 8px 7px !important; }
+  .pos-card .pos-name { font-size: 11px !important; }
+  .pos-card .pos-price { font-size: 10px !important; }
+  #pos-search { min-height: 46px; }
+  #pos-cart > div { border-radius: 14px !important; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pos-card, .pos-card * { transition: none !important; animation: none !important; }
+}
     </style>
 
     <div class="py-4 sm:py-6">
@@ -480,6 +680,7 @@
                             </div>
 
                             <p id="checkout-error" class="hidden text-sm text-red-600" role="alert"></p>
+                            <p id="offline-sync-status" class="hidden text-sm text-amber-700 dark:text-amber-300" role="status"></p>
 
                             <button type="button" id="checkout-btn"
                                     class="inline-flex w-full items-center justify-center rounded-lg bg-indigo-600 px-4 py-3 text-sm font-semibold text-white shadow-sm transition hover:bg-indigo-700 disabled:cursor-not-allowed disabled:opacity-50"
@@ -573,6 +774,7 @@
             const successPdf = $('checkout-success-pdf');
             const recentSalesList = $('recent-sales-list');
             const toastEl    = $('pos-toast');
+            const offlineSyncStatus = $('offline-sync-status');
 
             /* ---------------------------------------------------------
              | Helpers
@@ -640,6 +842,165 @@
             }
             function read(key) {
                 try { return localStorage.getItem(key); } catch (e) { return null; }
+            }
+
+            const OFFLINE_DB = 'mahwi-pos-offline';
+            const OFFLINE_STORE = 'pending-sales';
+            let isSyncing = false;
+
+            function createClientUuid() {
+                if (window.crypto?.randomUUID) return window.crypto.randomUUID();
+
+                return 'xxxxxxxx-xxxx-4xxx-yxxx-xxxxxxxxxxxx'.replace(/[xy]/g, function (character) {
+                    const random = Math.floor(Math.random() * 16);
+                    const value = character === 'x' ? random : (random & 0x3) | 0x8;
+                    return value.toString(16);
+                });
+            }
+
+            function openOfflineDb() {
+                return new Promise((resolve, reject) => {
+                    if (!('indexedDB' in window)) {
+                        reject(new Error('IndexedDB is unavailable'));
+                        return;
+                    }
+                    const request = indexedDB.open(OFFLINE_DB, 1);
+                    request.onupgradeneeded = () => {
+                        const db = request.result;
+                        if (!db.objectStoreNames.contains(OFFLINE_STORE)) {
+                            db.createObjectStore(OFFLINE_STORE, { keyPath: 'client_uuid' });
+                        }
+                    };
+                    request.onsuccess = () => resolve(request.result);
+                    request.onerror = () => reject(request.error);
+                });
+            }
+
+            async function queueOfflineSale(payload) {
+                const db = await openOfflineDb();
+                await new Promise((resolve, reject) => {
+                    const transaction = db.transaction(OFFLINE_STORE, 'readwrite');
+                    const request = transaction.objectStore(OFFLINE_STORE).put({
+                        client_uuid: payload.client_uuid,
+                        payload,
+                        status: 'pending',
+                        created_at: new Date().toISOString(),
+                    });
+                    request.onerror = () => reject(request.error);
+                    transaction.oncomplete = () => resolve();
+                    transaction.onerror = () => reject(transaction.error);
+                    transaction.onabort = () => reject(transaction.error || new Error('Offline sale queue was aborted'));
+                });
+                db.close();
+            }
+
+            async function getPendingSales() {
+                const db = await openOfflineDb();
+                const records = await new Promise((resolve, reject) => {
+                    const transaction = db.transaction(OFFLINE_STORE, 'readonly');
+                    const request = transaction.objectStore(OFFLINE_STORE).getAll();
+                    request.onsuccess = () => resolve(request.result);
+                    request.onerror = () => reject(request.error);
+                });
+                db.close();
+                return records;
+            }
+
+            async function deletePendingSale(clientUuid) {
+                const db = await openOfflineDb();
+                await new Promise((resolve, reject) => {
+                    const transaction = db.transaction(OFFLINE_STORE, 'readwrite');
+                    transaction.objectStore(OFFLINE_STORE).delete(clientUuid);
+                    transaction.oncomplete = () => resolve();
+                    transaction.onerror = () => reject(transaction.error);
+                });
+                db.close();
+            }
+
+            async function updatePendingSale(record) {
+                const db = await openOfflineDb();
+                await new Promise((resolve, reject) => {
+                    const transaction = db.transaction(OFFLINE_STORE, 'readwrite');
+                    transaction.objectStore(OFFLINE_STORE).put(record);
+                    transaction.oncomplete = () => resolve();
+                    transaction.onerror = () => reject(transaction.error);
+                });
+                db.close();
+            }
+
+            function setOfflineSyncStatus(message) {
+                if (!message) {
+                    offlineSyncStatus.classList.add('hidden');
+                    offlineSyncStatus.textContent = '';
+                    return;
+                }
+                offlineSyncStatus.textContent = message;
+                offlineSyncStatus.classList.remove('hidden');
+            }
+
+            async function syncQueuedSales() {
+                if (isSyncing || !navigator.onLine) return;
+                isSyncing = true;
+
+                try {
+                    const records = await getPendingSales();
+                    if (records.length === 0) {
+                        setOfflineSyncStatus('');
+                        return;
+                    }
+
+                    setOfflineSyncStatus(@json(__('Syncing pending offline sales...')));
+                    let synced = 0;
+
+                    for (const record of records) {
+                        try {
+                            const response = await fetch(CHECKOUT_URL, {
+                                method: 'POST',
+                                headers: {
+                                    'Content-Type': 'application/json',
+                                    'Accept': 'application/json',
+                                    'X-CSRF-TOKEN': CSRF,
+                                    'X-Requested-With': 'XMLHttpRequest'
+                                },
+                                body: JSON.stringify(record.payload)
+                            });
+
+                            if (response.ok) {
+                                const data = await response.json().catch(() => ({}));
+                                if (data.success !== false) {
+                                    await deletePendingSale(record.client_uuid);
+                                    synced++;
+                                }
+                            } else if ([409, 422, 423].includes(response.status)) {
+                                const data = await response.json().catch(() => ({}));
+                                record.status = 'failed';
+                                record.error = data.message
+                                    || (data.errors ? Object.values(data.errors).flat().join(' ') : '')
+                                    || @json(__('The offline sale could not be synced.'));
+                                await updatePendingSale(record);
+                            }
+                        } catch (error) {
+                            break;
+                        }
+                    }
+
+                    const remaining = await getPendingSales();
+                    const failed = remaining.filter(record => record.status === 'failed').length;
+                    if (remaining.length === 0) {
+                        setOfflineSyncStatus(synced
+                            ? @json(__('All pending offline sales were synced.'))
+                            : '');
+                        if (synced) toast(@json(__('Offline sales synced.')));
+                    } else if (failed) {
+                        setOfflineSyncStatus(@json(__('Some offline sales need attention.')));
+                    } else {
+                        setOfflineSyncStatus(@json(__('Pending offline sales will sync when connected.')));
+                    }
+                } catch (error) {
+                    setOfflineSyncStatus(@json(__('Pending offline sales could not be checked.')));
+                } finally {
+                    isSyncing = false;
+                }
             }
 
             /* ---------------------------------------------------------
@@ -1105,6 +1466,7 @@
                 const raw = payRecv.value.trim();
 
                 const payload = {
+                    client_uuid: createClientUuid(),
                     items: Array.from(cart.entries()).map(([id, qty]) => ({
                         product_id: id,
                         quantity: qty
@@ -1114,6 +1476,10 @@
                 };
 
                 try {
+                    if (!navigator.onLine) {
+                        throw new Error('Browser is offline');
+                    }
+
                     const res = await fetch(CHECKOUT_URL, {
                         method: 'POST',
                         headers: {
@@ -1128,6 +1494,25 @@
                     const data = await res.json().catch(() => ({}));
 
                     if (!res.ok || data.success === false) {
+                        if ([502, 503, 504].includes(res.status)) {
+                            await queueOfflineSale(payload);
+
+                            cart.forEach((qty, id) => {
+                                const p = byId.get(id);
+                                if (p) p.stock = Math.max(0, p.stock - qty);
+                            });
+                            cart.clear();
+                            payRecv.value = '';
+                            renderCart();
+                            renderGrid();
+                            setOfflineSyncStatus(@json(__('Sale saved offline. It will sync when connected.')));
+                            toast(@json(__('Sale saved offline.')));
+                            searchEl.focus();
+                            checkoutBt.disabled = false;
+                            autoPrintWindow?.close();
+                            return;
+                        }
+
                         let message = data.message || @json(__('The sale could not be completed.'));
 
                         if (data.errors) {
@@ -1168,8 +1553,26 @@
 
                 } catch (err) {
                     autoPrintWindow?.close();
-                    checkoutEr.textContent = @json(__('Network error. Please try again.'));
-                    checkoutEr.classList.remove('hidden');
+                    try {
+                        await queueOfflineSale(payload);
+
+                        cart.forEach((qty, id) => {
+                            const p = byId.get(id);
+                            if (p) p.stock = Math.max(0, p.stock - qty);
+                        });
+                        cart.clear();
+                        payRecv.value = '';
+                        renderCart();
+                        renderGrid();
+                        setOfflineSyncStatus(@json(__('Sale saved offline. It will sync when connected.')));
+                        toast(@json(__('Sale saved offline.')));
+                        searchEl.focus();
+                    } catch (queueError) {
+                        checkoutEr.textContent = @json(__('Network error and this browser cannot store the sale offline.'));
+                        checkoutEr.classList.remove('hidden');
+                        checkoutBt.disabled = false;
+                        return;
+                    }
                     checkoutBt.disabled = false;
                 }
             });
@@ -1183,6 +1586,15 @@
             renderCategories();
             renderGrid();
             renderCart();
+            window.addEventListener('online', syncQueuedSales);
+            window.addEventListener('offline', function () {
+                setOfflineSyncStatus(@json(__('Working offline. Pending sales will sync when connected.')));
+            });
+            document.addEventListener('visibilitychange', function () {
+                if (!document.hidden) syncQueuedSales();
+            });
+            window.setInterval(syncQueuedSales, 30000);
+            syncQueuedSales();
         });
     </script>
 

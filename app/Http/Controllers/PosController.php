@@ -87,7 +87,18 @@ class PosController extends Controller
             'items.*.quantity'     => ['required', 'integer', 'min:1'],
             'payment_method'       => ['required', 'in:cash,mobile_money,card'],
             'amount_paid'          => ['nullable', 'numeric', 'min:0'],
+            'client_uuid'          => ['nullable', 'uuid'],
         ]);
+
+        if (!empty($data['client_uuid'])) {
+            $existing = Sale::where('shop_id', $shopId)
+                ->where('uuid', $data['client_uuid'])
+                ->first();
+
+            if ($existing) {
+                return $this->checkoutResponse($existing, $request, true);
+            }
+        }
 
         // Merge duplicate product lines
         $requested = [];
@@ -135,6 +146,7 @@ class PosController extends Controller
             $sale = Sale::create([
                 'shop_id'        => $shopId,
                 'created_by'     => $request->user()->id,
+                'uuid'           => $data['client_uuid'] ?? null,
                 'total_amount'   => $total,
                 'payment_status' => $paid >= $total
                     ? 'Paid'
@@ -183,9 +195,15 @@ class PosController extends Controller
             return $sale;
         });
 
+        return $this->checkoutResponse($sale, $request);
+    }
+
+    private function checkoutResponse(Sale $sale, Request $request, bool $duplicate = false): JsonResponse
+    {
         return response()->json([
             'success' => true,
-            'message' => 'Sale completed successfully.',
+            'duplicate' => $duplicate,
+            'message' => $duplicate ? 'Sale was already completed.' : 'Sale completed successfully.',
             'sale_id' => $sale->id,
             'sale_date' => $sale->sale_date->format('M d, Y'),
             'total_amount' => (float) $sale->total_amount,

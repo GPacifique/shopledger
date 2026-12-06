@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#16a34a">
+    <title>MahWi is offline</title>
+    <style>
+        :root {
+            --bg: #f6f8f7;
+            --card: #ffffff;
+            --ink: #14201a;
+            --muted: #5a6b62;
+            --line: #dbe4df;
+            --accent: #16a34a;
+            --accent-ink: #ffffff;
+        }
+        @media (prefers-color-scheme: dark) {
+            :root {
+                --bg: #0e1512;
+                --card: #16201b;
+                --ink: #eef4f0;
+                --muted: #9db0a5;
+                --line: #25342c;
+                --accent: #22c55e;
+                --accent-ink: #04210f;
+            }
+        }
+        * { box-sizing: border-box; }
+        html, body { height: 100%; margin: 0; }
+        body {
+            display: grid;
+            place-items: center;
+            padding: 24px;
+            background: var(--bg);
+            color: var(--ink);
+            font: 16px/1.55 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+        }
+        main {
+            width: 100%;
+            max-width: 420px;
+            padding: 28px 24px;
+            background: var(--card);
+            border: 1px solid var(--line);
+            border-radius: 14px;
+        }
+        h1 { margin: 0 0 8px; font-size: 1.35rem; line-height: 1.25; }
+        p { margin: 0 0 20px; color: var(--muted); max-width: 60ch; }
+        a.retry {
+            display: inline-block;
+            padding: 11px 20px;
+            border-radius: 10px;
+            background: var(--accent);
+            color: var(--accent-ink);
+            font-weight: 600;
+            text-decoration: none;
+        }
+        a.retry:focus-visible { outline: 3px solid var(--ink); outline-offset: 3px; }
+    </style>
+</head>
+<body>
+    <main>
+        <h1>This page needs a connection</h1>
+        <p>MahWi can't reach the server right now, and this page isn't saved on your device. Check your network, then try again.</p>
+        <a class="retry" href="/">Try again</a>
+    </main>
+</body>
+</html>

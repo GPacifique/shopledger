@@ -30,7 +30,7 @@ class Sale extends Model
     }
 
     protected $fillable = [
-        'shop_id', 'customer_id', 'sale_date', 'total_amount', 'payment_method','payment_status', 'created_by', 'import_reference',
+        'shop_id', 'customer_id', 'sale_date', 'total_amount', 'payment_method','payment_status', 'created_by', 'import_reference', 'uuid',
     ];
 
     public const PAYMENT_METHODS = [

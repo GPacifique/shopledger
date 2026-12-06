@@ -1,6 +1,18 @@
 import Alpine from 'alpinejs';
+import { registerServiceWorker } from './offline/register-sw'; 
 import collapse from '@alpinejs/collapse';
 window.Alpine = Alpine;
+registerServiceWorker();
+
+function createUuid() {
+    if (crypto.randomUUID) return crypto.randomUUID();
+
+    return 'xxxxxxxx-xxxx-4xxx-yxxx-xxxxxxxxxxxx'.replace(/[xy]/g, (character) => {
+        const random = Math.floor(Math.random() * 16);
+        const value = character === 'x' ? random : (random & 0x3) | 0x8;
+        return value.toString(16);
+    });
+}
 
 Alpine.data('saleForm', () => ({
     paymentStatus: document.getElementById('payment_status')?.value || 'paid',
@@ -13,7 +25,7 @@ Alpine.data('saleForm', () => ({
 
     addItem() {
         this.items.push({
-            uid: crypto.randomUUID(),
+            uid: createUuid(),
             productId: '',
             quantity: 1,
             unitPrice: 0,
